@@ -20,7 +20,7 @@ cut so we cut lol xD
 =cut
 
 # my is for scope our public my local
-my $name = "Raghav";
-my $Name = "Sharma";
+my $name = "Mithil";
+my $Name = "Dhure";
 
 print "$name $Name";
