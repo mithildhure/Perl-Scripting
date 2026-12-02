@@ -1,0 +1,26 @@
+#!/usr/bin/perl
+
+# the above is called sheband / hashbang
+# it tells system which program to use for running this file
+
+use strict;
+use warnings;
+# the above are called pragma {pragmatic modules}
+# changes the way how the perl compiler behaves
+# enforces good coding practices
+# also helps to catch potential errors early
+print "Hello Shebang \n";
+
+=good morning
+multi line comments 
+anything written in these blocks
+are considered comments
+and ignored by the compiler hmmm
+cut so we cut lol xD
+=cut
+
+# my is for scope our public my local
+my $name = "Raghav";
+my $Name = "Sharma";
+
+print "$name $Name";
