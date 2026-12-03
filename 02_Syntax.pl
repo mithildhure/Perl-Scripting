@@ -20,7 +20,8 @@ cut so we cut lol xD
 =cut
 
 # my is for scope our public my local
+# case sensitive cuh name and Name are different!
 my $name = "Mithil";
 my $Name = "Dhure";
 
-print "$name $Name";
+print "Hello $name $Name";
