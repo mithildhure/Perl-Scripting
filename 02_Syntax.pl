@@ -24,4 +24,12 @@ cut so we cut lol xD
 my $name = "Mithil";
 my $Name = "Dhure";
 
-print "Hello $name $Name";
+print "Hello $name $Name \n";
+
+if (1 == 1){
+    print "True Condition \n";
+}else {
+    print "False condition \n"
+}
+
+# Perl has 3 main data types, SCALAR, ARRAY and HASHES
