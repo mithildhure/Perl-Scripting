@@ -27,3 +27,12 @@ print "\n \n @employee \n \n";
 delete $employee{'job'};
 # to check
 print "Exists \n" if exists $employee{'job'};
+
+
+# key and value can be both string or number
+my %book = (
+    1 => "bookId",
+    "bookName" => "Animal Farm"
+);
+
+print $book{1}; 
