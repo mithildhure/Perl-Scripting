@@ -27,18 +27,26 @@ my @var = (20,30,40,50);
 # Array operations
 # to append
 
+# to add element in the end
 # push(@colors, "Neon");
 # print $colors[-1] . "\n";
+# to remove element from the end
 # pop(@colors);
 # print $colors[-1] . "\n";
 
+# to add element in the start
+unshift(@book, "Book Id");
+print "@book \n";
+shift(@book);
+print "@book \n";
+
 # to print whole array
-print "@colors \n";
+# print "@colors \n";
 
 # to store sum email we need to use @ but it can cause sum runtime error
 # to avoid that u can use \ or ''
 
-print '@colors \n';
+# print '@colors \n';
 
 # to print the size of the array
 print "\nArray Size : " . scalar @colors . "\n";
