@@ -56,4 +56,36 @@ print "\nLess Than ? ".($str1 lt $str2)."\n"; # Will Return 1
 print "\nGreater Than Equal To ? ".($str1 ge $str2)."\n"; # Will Return ""
 print "\nLess Than Equal To ? ".($str1 le $str2)."\n"; # Will Return 1
 
-# cmp and x idk what they about but yaa.
+print "\n times : ".($str1 x 3)."\n";
+
+# Logical Operators
+
+my $log1 = 10;
+my $log2 = 20;
+
+# AND
+if($log1 > 5 && $log2 < 30){
+    print "\n\nTRUE\n\n";
+}else {
+    print"\n\nFALSE";
+}
+
+# OR
+if($log1 >= 20 || $log2 >=20){
+    print "\n\n TRUTH \n\n";
+}else {
+    print "FALSE";
+}
+
+# NOT
+if(!($log1 > 20)){
+    print "FALSE";
+}else {
+    print "TRUE";
+}
+
+# Ternary Operators
+
+my $gain = 10;
+
+print "\nYou Gained : ", $gain, " ",($gain > 1 ? "exp points" : "exp point"),"!\n";
