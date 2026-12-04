@@ -28,25 +28,33 @@ my @var = (20,30,40,50);
 # to append
 
 # to add element in the end
-# push(@colors, "Neon");
+push(@colors, "Neon");
 # print $colors[-1] . "\n";
 # to remove element from the end
-# pop(@colors);
+pop(@colors);
 # print $colors[-1] . "\n";
 
 # to add element in the start
 unshift(@book, "Book Id");
-print "@book \n";
+# print "@book \n";
 shift(@book);
-print "@book \n";
+# print "@book \n";
 
 # to print whole array
-# print "@colors \n";
+print "@colors \n";
 
 # to store sum email we need to use @ but it can cause sum runtime error
 # to avoid that u can use \ or ''
 
-# print '@colors \n';
+print '@colors \n';
 
 # to print the size of the array
 print "\nArray Size : " . scalar @colors . "\n";
+
+# sorting and reversing array
+print "\n\n\n";
+my @arrayOfNums = (70,30,20,50,80,10,90);
+my @sortedArrayOfNums = sort @arrayOfNums;
+my @reverseArrayOfNums = reverse @arrayOfNums;
+print "@sortedArrayOfNums\n";
+print "@reverseArrayOfNums";
