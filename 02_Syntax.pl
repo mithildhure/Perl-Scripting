@@ -10,6 +10,7 @@ use warnings;
 # enforces good coding practices
 # also helps to catch potential errors early
 print "Hello Shebang \n";
+#pretty obvious but still mentioning \n is for next line
 
 =good morning
 multi line comments 
