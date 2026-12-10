@@ -1,6 +1,6 @@
 #!/usr/bin/perl
 
-# the above is called sheband / hashbang
+# the above is called shebang / hashbang
 # it tells system which program to use for running this file
 
 use strict;
