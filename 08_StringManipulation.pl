@@ -19,11 +19,11 @@ print $var3 x 5;
 my $var4 = " Mithil ";  # 8 as spaces also
 print "Length Of $var4 : ".length($var4)."\n";
 
-# uppercase and lowercase
+# uppercase and lowercase (uc and lc)
 print "Uppercase : ". uc($var4) ."\n";
 print "Lowercase : ". lc($var4) ."\n";
 
-# only first character
+# only first character (ucfirst and lc first)
 my $var5 = "bAKRI";
 my $var6 = "Bakri";
 print "First Character UpperCase : ".ucfirst($var5) . "\n";   
