@@ -37,3 +37,13 @@ print "First Character LowerCase : ".lcfirst($var6) . "\n";
 # Example : 
 my $exampleString = "Hello, YourName";
 print "\n" . substr($exampleString,7,8) ."\n";
+
+# String Replacement
+=Need Binding Operator (~)
+syntax 
+$alreadyDefinedVariableWithValues =~ s/ValueToBeReplaced/ReplacementValue/;
+if ValueToBeReplaced doesnt Exist it simply prints and does nothing
+=cut
+my $varReplacement = "I Love Perl";
+$varReplacement =~ s/Perl/Rust/;
+print $varReplacement . "\n";
