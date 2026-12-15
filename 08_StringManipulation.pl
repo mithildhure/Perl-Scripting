@@ -17,4 +17,16 @@ print $var3 x 5;
 
 # Length of string
 my $var4 = " Mithil ";  # 8 as spaces also
-print "Length Of $var4 : ".length($var4);
+print "Length Of $var4 : ".length($var4)."\n";
+
+# uppercase and lowercase
+print "Uppercase : ". uc($var4) ."\n";
+print "Lowercase : ". lc($var4) ."\n";
+
+# only first character
+my $var5 = "bAKRI";
+my $var6 = "Bakri";
+print "First Character UpperCase : ".ucfirst($var5) . "\n";   
+print "First Character LowerCase : ".lcfirst($var6) . "\n";
+# above functions will not ignore "" so writing " bakri" and using
+# ucfirst or lcfirst will have no effect.
