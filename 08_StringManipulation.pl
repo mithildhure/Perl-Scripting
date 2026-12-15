@@ -30,3 +30,10 @@ print "First Character UpperCase : ".ucfirst($var5) . "\n";
 print "First Character LowerCase : ".lcfirst($var6) . "\n";
 # above functions will not ignore "" so writing " bakri" and using
 # ucfirst or lcfirst will have no effect.
+
+# Substring of a String (substr(String, Number, Number))
+# substring takes 3 input
+# substr($variable, startingIndex, numberOfCharactersFromStartIndex)
+# Example : 
+my $exampleString = "Hello, YourName";
+print "\n" . substr($exampleString,7,8) ."\n";
