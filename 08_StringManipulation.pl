@@ -11,3 +11,6 @@ my $var1 = "Example of : ";
 my $var2 = "Concatenation\n";
 print $var1 . $var2;
 
+# String repetiton (x not *)
+my $var3 = "PRINT THIS 5 TIMES\n";
+print $var3 x 5;
