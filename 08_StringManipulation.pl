@@ -35,6 +35,7 @@ print "First Character LowerCase : ".lcfirst($var6) . "\n";
 # substring takes 3 input
 # substr($variable, startingIndex, numberOfCharactersFromStartIndex)
 # Example : 
+
 my $exampleString = "Hello, YourName";
 print "\n" . substr($exampleString,7,8) ."\n";
 
@@ -44,6 +45,24 @@ syntax
 $alreadyDefinedVariableWithValues =~ s/ValueToBeReplaced/ReplacementValue/;
 if ValueToBeReplaced doesnt Exist it simply prints and does nothing
 =cut
+
 my $varReplacement = "I Love Perl";
 $varReplacement =~ s/Perl/Rust/;
 print $varReplacement . "\n";
+
+# Splitting String (split(string,string))
+# split function takes first parameter input as how to split
+# eg to split on the basis of , or " " or any other value, 
+# the value in the first parameter will be removed from the string and remaining will be inserted as array
+# 2nd parameter input is the variable we want to be splitted
+
+my $numeros = "1 2,3 4 5";
+my @numeros = split(",",$numeros);
+print $numeros[1]."\n";  #op 3 4 5
+
+# Join String (join(string, array))
+# first parameter how to join lik comma or " "
+# 2nd param the array we wanna join
+my @fruits = ("Apple","Banana","Watermelon");
+my $fruit = join(", ",@fruits);
+print "$fruit \n";
