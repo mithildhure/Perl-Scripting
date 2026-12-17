@@ -10,14 +10,14 @@ say "Welcome";
 my $x = 5;
 while ($x > 0){
     say "Yoo";
-    $x = $x - 1;
+    $x--;
 }
 
 # opposite of While (!($y >= 5))
 my $y = 0;
 until ($y == 5){
     say "Ok";
-    $y = $y + 1;
+    $y++;
 }
 
 # For loop
@@ -30,3 +30,10 @@ for(my $i = 0; $i < scalar @array; $i++){
 foreach my $item (@array) {
     say $item . " from for each loop";
 }
+
+# do while
+my $num = 1;
+do {
+    say "number : $num";
+    $num++;
+}while ($num <= 5);
