@@ -59,26 +59,6 @@ sub reverseArray {
 my @rever = reverseArray(@example);
 # say "@rever";
 
-# guessing game with loop
-# my $random = int(rand(10)) + 1;
-# my $guess;
-# say "Welcome to Guessing Game";
-# say "Type any number between 1-10";
-# while(1){
-#     say "Enter Your Guess : ";
-#     $guess = <STDIN>;
-#     chomp($guess);
-#     next unless $guess =~ /^\d+$/;
-#     if($guess == $random){
-#         print "Congratulations You Guessed It Right.";
-#         last;
-#     }elsif($guess > $random){
-#         print "High,Think of something Lower\n";
-#     }else {
-#         print "Low,Think of something Higher\n";
-#     }
-# }
-
 # rock paper scissors
 
 my @choices = ("rock","paper","scissors");
