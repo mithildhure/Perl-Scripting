@@ -15,10 +15,10 @@ say "Aight";
 
 # Input Output
 
-# say "Enter You name : ";
-# my $name = <STDIN>;
-# chomp($name); # we use chomp to remove \n + recommended
-# say "Hello, $name";
+say "Enter You name : ";
+my $name = <STDIN>;
+chomp($name); # we use chomp to remove \n + recommended
+say "Hello, $name";
 
 say "Enter Your Name : ";
 my $name = <STDIN>;
@@ -33,3 +33,12 @@ my $address = <STDIN>;
 chomp($address);
 
 say "Hello $name, You are $age years old and You Live in $address";
+
+# Reading multiple line of input
+
+say "Enter Your Details : ";
+while(my $details = <STDIN>){
+    chomp($details);
+    last if $details eq "STOP";
+    say "$details";
+}
