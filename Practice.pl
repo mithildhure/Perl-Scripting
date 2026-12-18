@@ -58,32 +58,3 @@ sub reverseArray {
 # my @example = (10,20,30,40,50,60,70,80);
 my @rever = reverseArray(@example);
 # say "@rever";
-
-# rock paper scissors
-
-my @choices = ("rock","paper","scissors");
-my $choice;
-
-while(1){
-    say "\nEnter Your Choice (rock, paper, scissors) or type 'x' to exit";
-    $choice = lc(<STDIN>);
-    chomp($choice);
-
-    last if $choice eq 'x';
-
-    if($choice ne 'rock' && $choice ne 'paper' && $choice ne 'scissors'){
-        say 'Invalid Choice!';
-        next;
-    }
-    my $random = $choices[rand @choices];
-    say "Computer Chooses : $random";
-    if($choice eq $random){
-        say "TIE";
-    }elsif ($choice eq "rock" && $random eq "scissors"
-          || $choice eq "paper" && $random eq "rock"
-          || $choice eq "scissors" && $random eq "paper"){
-            say "You Win";
-    }else {
-        say "You Lose";
-    }
-}
