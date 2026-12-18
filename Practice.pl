@@ -15,7 +15,7 @@ sub checkIfNumberOddOrEven {
     }
 }
 
-say checkIfNumberOddOrEven(12);
+# say checkIfNumberOddOrEven(12);
 
 # wap to sort array asc
 
@@ -36,7 +36,7 @@ sub sortArray {
 
 my @array1 = (40,30,20,80,60,50,10);
 my @example = sortArray(@array1);
-say "@example";
+# say "@example";
 
 # wap to reverse array
 
@@ -57,4 +57,24 @@ sub reverseArray {
 
 my @example = (10,20,30,40,50,60,70,80);
 my @rever = reverseArray(@example);
-say "@rever";
+# say "@rever";
+
+# guessing game with loop
+my $random = int(rand(10)) + 1;
+my $guess;
+say "Welcome to Guessing Game";
+say "Type any number between 1-10";
+while(1){
+    say "Enter Your Guess : ";
+    $guess = <STDIN>;
+    chomp($guess);
+
+    if($guess == $random){
+        print "Congratulations You Guessed It Right.";
+        last;
+    }elsif($guess > $random){
+        print "High Think of something Lower\n";
+    }else {
+        print "Low Think og something Higher\n";
+    }
+}
