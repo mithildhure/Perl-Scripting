@@ -68,7 +68,7 @@ while(1){
     say "Enter Your Guess : ";
     $guess = <STDIN>;
     chomp($guess);
-
+    next unless $guess =~ /^\d+$/;
     if($guess == $random){
         print "Congratulations You Guessed It Right.";
         last;
@@ -78,3 +78,5 @@ while(1){
         print "Low,Think of something Higher\n";
     }
 }
+
+# rock paper scissors
