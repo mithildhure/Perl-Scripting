@@ -73,8 +73,8 @@ while(1){
         print "Congratulations You Guessed It Right.";
         last;
     }elsif($guess > $random){
-        print "High Think of something Lower\n";
+        print "High,Think of something Lower\n";
     }else {
-        print "Low Think og something Higher\n";
+        print "Low,Think of something Higher\n";
     }
 }
