@@ -3,6 +3,7 @@
 use strict;
 use warnings;
 use feature 'say';
+use feature 'state';
 
 # SCALAR VARIABLES
 
@@ -52,6 +53,18 @@ usualyy returns {1 when true} and {"" when false} aka empty string
 
 our $globalVar = 10;
 sub showGlobal {
+    my $lexiVar = 10;
     say "Global Variable : $globalVar";
+    say "Lexical Variable : $lexiVar";
 }
 showGlobal();
+
+sub counter {
+    state $count = 0;
+    $count++;
+    say "Count : $count";
+}
+
+counter();
+counter();
+counter();
