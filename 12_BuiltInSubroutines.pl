@@ -20,7 +20,8 @@ say "======NUMERIC========";
 say int(5.9); #5
 say rand(10); #0-9
 say sqrt(25); #5
-# Array & List Functions
 
-# File Handling Functions
 # Time and Date Functions
+
+say time();
+say scalar localtime();
