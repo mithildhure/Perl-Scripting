@@ -2,6 +2,7 @@
 
 use strict;
 use warnings;
+use feature 'say';
 
 # SCALAR VARIABLES
 
@@ -40,3 +41,17 @@ usualyy returns {1 when true} and {"" when false} aka empty string
 # print $str1 == $str2 ."\n";
 
 # print "yes" == "no";
+
+# Scope of variable
+
+# 1 Global Scope (our) -  Accessible Throughout The Entire Script
+# 2 Lexical Scope (my) -  Restricted to block of subroutine
+# 3 Persistent Scope (state) - Retains value accross multiple function calls
+
+# 1 Global
+
+our $globalVar = 10;
+sub showGlobal {
+    say "Global Variable : $globalVar";
+}
+showGlobal();
