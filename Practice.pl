@@ -58,3 +58,19 @@ sub reverseArray {
 # my @example = (10,20,30,40,50,60,70,80);
 my @rever = reverseArray(@example);
 # say "@rever";
+
+sub getMinMax {
+    my @numbers = @_;
+    
+    my $min = $numbers[0];
+    my $max = $numbers[1];
+
+    foreach my $num (@numbers) {
+        $min = $num if $num < $min;
+        $max = $num if $num > $max;
+    }
+
+    return "Min : $min Max : $max\n";
+}
+
+say getMinMax(20,30,10,50,60,40);
