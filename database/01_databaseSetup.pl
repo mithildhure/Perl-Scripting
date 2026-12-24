@@ -2,10 +2,15 @@ use strict;
 use warnings;
 use DBI;
 
+my $dbname = "EcomDB";
+my $dns = "dbi:ODBC:DSN=$dbname";
+my $username ="root";
+my $password = "";
+
 my $dbh = DBI->connect(
-    "dbi:ODBC:DSN=EcomDB",
-    "root",
-    "",
+    $dns,
+    $username,
+    $password,
     {
         RaiseError => 1,
         PrintError => 0,
