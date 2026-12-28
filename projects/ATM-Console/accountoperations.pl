@@ -38,3 +38,18 @@ sub fetch_user_account {
     return $sth->fetchall_arrayref();
 
 }
+
+sub get_balance {
+    
+    my ($dbh, $session, $acc_id) = @_;
+
+    my $sql = "select acc_balance from accounts where acc_id = ? and usr_id = ?";
+
+    my $sth = $dbh->prepare($sql);
+    $sth->execute($acc_id, $session->{usr_id});
+
+    my ($balance) = $sth->fetchrow_array();
+
+    return $balance; 
+
+}
