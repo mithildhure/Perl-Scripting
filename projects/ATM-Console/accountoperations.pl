@@ -39,6 +39,7 @@ sub fetch_user_account {
 
 }
 
+# check balance based on account and user id
 sub get_balance {
     
     my ($dbh, $session, $acc_id) = @_;
@@ -84,7 +85,7 @@ sub update_balance {
         my $txn_sql = "insert into transactions (acc_id, txn_type, txn_amount) values (?,?,?)";
 
         my $txn_sth = $dbh->prepare($txn_sql);
-        $txn_sth->execute($acc_id, $typem $amount);
+        $txn_sth->execute($acc_id, $type, $amount);
 
         $dbh->commit();
 
@@ -99,3 +100,22 @@ sub update_balance {
     return (1, "Transaction Succesfull");
 
 }
+
+# req user and acc id
+sub get_transaction_history {
+
+    my ($dbh, $session, $acc_id) = @_;
+
+    my $sql = "select t.txn_id, t.txn_type, t.txn_amount, t.txn_date 
+    from transactions t join accounts a on t.acc_id = a.acc_id
+    where a.acc_id = ? and a.usr_id = ? 
+    order by t.txn_date desc";
+
+    my $sth = $dbh->preapre($sql);
+    $sth->execute($acc_id, $session->{usr_id});
+
+    return $sth->fetchall_arrayref();
+
+}
+
+1;
