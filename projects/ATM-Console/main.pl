@@ -44,4 +44,67 @@ while (1){
     say "Press 'x' to exit";
     print "Enter Choice : ";
 
+    my $choice = <STDIN>;
+    chomp($choice);
+
+    if($choice eq "1"){
+        my $accounts = ATM::Operation::get_user_accounts($dbh, $session);
+        say "Your Accounts : ";
+
+        foreach my $account (@$accounts){
+            print "ID      : $account->[0] | ";
+            print "Type    : $account->[1] |";
+            print "Balance : $account->[2]\n";
+        }
+    }elsif ($choice eq "2"){
+        print "Enter Account ID : ";
+        my $acc_id = <STDIN>;
+        chomp($acc_id);
+
+        my $balance = ATM::Operations::get_balance($dbh, $session, $acc_id);
+
+        if(defined $balance){
+            print "Current Balance : $balance \n";
+        }else {
+            print "Account Not Found !";
+        }
+    } elsif ($choice eq "3" || $choice eq "4") {
+        print "Enter Account Id : ";
+        my $acc_id = <STDIN>;
+        chomp($acc_id);
+
+        print "Enter Amount : ";
+        my $amount = <STDIN>;
+        chomp($amount);
+
+        unless ($amount =~ /^\d+(\.\d{1,2})?$/ && $amount > 0){
+            print "Invalid Amount\n";
+            next;
+        }
+
+        my $type = $choice eq "3" ? "CREDIT" : "DEBIT";
+
+        my ($success, $message) = ATM::Operations::update_balance($dbh, $session, $acc_id, $amount, $type); 
+
+        print "$message\n";
+
+    } elsif ($choice  eq "5"){
+
+        print "Enter Account Id : ";
+        my $acc_id = <STDIN>;
+        chomp($acc_id);
+
+        my $history = ATM::Operations::get_transaction_history($dbh, $session, $acc_id);
+
+        print "\n Transaction History : \n";
+
+        foreach my $txn (@$history){
+            print "ID     : $txn->[0] | ";
+            print "Type   : $txn->[1] | ";
+            print "Amount : $txn->[2] | ";
+            print "Date   : $txn->[3]\n";
+        }
+
+    }
+
 }
