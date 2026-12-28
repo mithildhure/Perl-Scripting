@@ -28,7 +28,7 @@ perl -MDBD::ODBC -e "print qq(ODBC OK\n)"
 
 Whenever you need a new DSN:
 
-1. Open **64-bit ODBC Data Sources** in Windows.
+1. Open **64-bit ODBC Data Sources** in Windows (win+r => cmd => odbcad32.exe).
 2. Go to User DSN.
 3. Click Add.
 4. Select MariaDB ODBC 3.2 Driver.

@@ -2,6 +2,9 @@ use strict;
 use warnings;
 use DBI;
 
+# most of config is done in the odbc drivers manually
+# so no need to specify port or driver
+
 my $dbname = "EcomDB";
 my $dns = "dbi:ODBC:DSN=$dbname";
 my $username ="root";
