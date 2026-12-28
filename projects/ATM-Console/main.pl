@@ -40,7 +40,6 @@ while (1){
     say "3. Credit Amount";
     say "4. Debit Amount";
     say "5. Transaction History";
-    say "6. Logout";
     say "Press 'x' to exit";
     print "Enter Choice : ";
 
@@ -105,6 +104,13 @@ while (1){
             print "Date   : $txn->[3]\n";
         }
 
+    }elsif ($choice eq "x"){
+        $session = undef;
+        print "Thank You For Using Atm\n";
+        $dbh->disconnect();
+        last;
+    }else {
+        say "Invalid Choice Try Again";
     }
 
 }
