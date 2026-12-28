@@ -2,18 +2,27 @@ use strict;
 use warnings;
 use DBI;
 
-my $dbname = "AtmDB";
-my $dsn = "dbi:ODBC:DSN=$dbname";
-my $username = "root";
-my $password = "";
+sub connect_database {
 
-my $dbh = DBI->connect($dsn,$username,$password,{
-    RaiseError => 1,
-    PrintError => 0,
-    AutoCommit => 1
-});
+    my $dsn = "dbi:ODBC:DSN=AtmDb";
+    my $username = "root";
+    my $password = "";
 
-print "database connected \n";
+    my $dbh = DBI->connect (
+        $dsn,
+        $username,
+        $password,
+        {
+            RaiseError => 1,
+            PrintError => 0,
+            AutoCommit => 1
+        }
+    );
 
-$dbh->disconnect();
-print "connection closed\n";
+    print "Database Connected Succesfull!\n";
+
+    return $dbh; #return connection obj
+
+}
+
+1; #files loaded succefully
