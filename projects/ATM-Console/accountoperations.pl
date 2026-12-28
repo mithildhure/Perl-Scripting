@@ -117,4 +117,4 @@ sub get_transaction_history {
 
 }
 
-1;
+1; # (true) files can be loaded succesfully in different perl files
