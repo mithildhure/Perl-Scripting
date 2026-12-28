@@ -25,3 +25,16 @@ sub login_user {
     return $session;
 
 }
+
+# search user through credentials
+sub fetch_user_account {
+
+    my ($dbh, $session) = @_;
+
+    my $sql = "select acc_id, acc_type, acc_balance from accounts where usr_id = ?";
+    my $sth = $dbh->prepare($sql);
+    $sth->execute($session->{usr_id});
+
+    return $sth->fetchall_arrayref();
+
+}
