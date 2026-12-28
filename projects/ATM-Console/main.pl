@@ -47,7 +47,7 @@ while (1){
     chomp($choice);
 
     if($choice eq "1"){
-        my $accounts = ATM::Operation::get_user_accounts($dbh, $session);
+        my $accounts = ATM::Operations::fetch_user_account($dbh, $session);
         say "Your Accounts : ";
 
         foreach my $account (@$accounts){

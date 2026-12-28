@@ -79,8 +79,7 @@ sub update_balance {
             $sth->execute($amount, $acc_id, $session->{usr_id}, $amount);
         }
 
-        die "Invalid Account or Insufficient Balance";
-        unless $sth->rows == 1;
+        die "Invalid Account or Insufficient Balance" unless $sth->rows == 1;
 
         my $txn_sql = "insert into transactions (acc_id, txn_type, txn_amount) values (?,?,?)";
 
@@ -111,7 +110,7 @@ sub get_transaction_history {
     where a.acc_id = ? and a.usr_id = ? 
     order by t.txn_date desc";
 
-    my $sth = $dbh->preapre($sql);
+    my $sth = $dbh->prepare($sql);
     $sth->execute($acc_id, $session->{usr_id});
 
     return $sth->fetchall_arrayref();
