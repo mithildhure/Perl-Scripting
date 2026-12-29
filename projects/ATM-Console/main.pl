@@ -48,6 +48,7 @@ while (1){
 
     if($choice eq "1"){
         my $accounts = ATM::Operations::fetch_user_account($dbh, $session);
+        say "================================================================";
         say "Your Accounts : ";
 
         foreach my $account (@$accounts){
@@ -55,6 +56,7 @@ while (1){
             print "Type    : $account->[1] |";
             print "Balance : $account->[2]\n";
         }
+        say "================================================================";
     }elsif ($choice eq "2"){
         print "Enter Account ID : ";
         my $acc_id = <STDIN>;
@@ -63,7 +65,9 @@ while (1){
         my $balance = ATM::Operations::get_balance($dbh, $session, $acc_id);
 
         if(defined $balance){
+            say "================================================================";
             print "Current Balance : $balance \n";
+            say "================================================================";
         }else {
             print "Account Not Found !";
         }
@@ -78,6 +82,7 @@ while (1){
 
         unless ($amount =~ /^\d+(\.\d{1,2})?$/ && $amount > 0){
             print "Invalid Amount\n";
+            say "================================================================";
             next;
         }
 
@@ -95,7 +100,8 @@ while (1){
 
         my $history = ATM::Operations::get_transaction_history($dbh, $session, $acc_id);
 
-        print "\n Transaction History : \n";
+        say "================================================================";
+        print "Transaction History : \n";
 
         foreach my $txn (@$history){
             print "ID     : $txn->[0] | ";
@@ -103,7 +109,7 @@ while (1){
             print "Amount : $txn->[2] | ";
             print "Date   : $txn->[3]\n";
         }
-
+        say "================================================================";
     }elsif ($choice eq "x"){
         $session = undef;
         print "Thank You For Using Atm\n";
