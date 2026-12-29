@@ -111,8 +111,10 @@ while (1){
         }
         say "================================================================";
     }elsif ($choice eq "x"){
+        
+        print "Thank You For Using Atm $session->{usr_username} !\n";
         $session = undef;
-        print "Thank You For Using Atm\n";
+        
         $dbh->disconnect();
         last;
     }else {
