@@ -49,7 +49,7 @@ while (1){
     if($choice eq "1"){
         my $accounts = ATM::Operations::fetch_user_account($dbh, $session);
         say "================================================================";
-        say "Your Accounts : ";
+        say "Your Accounts : $session->{usr_username}";
 
         foreach my $account (@$accounts){
             print "ID      : $account->[0] | ";
