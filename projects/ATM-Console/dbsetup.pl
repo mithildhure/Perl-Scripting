@@ -21,8 +21,8 @@ sub connect_database {
 
     print "Database Connected Succesfull!\n";
 
-    return $dbh; #return connection obj
+    return $dbh; # return connection obj
 
 }
 
-1; #files loaded succefully
+1; # files loaded succefully
