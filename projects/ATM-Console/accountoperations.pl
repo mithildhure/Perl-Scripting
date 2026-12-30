@@ -60,44 +60,55 @@ sub update_balance {
 
     my ($dbh, $session, $acc_id, $amount, $type) = @_;
 
-    eval {
-        $dbh->begin_work();
-
-        my $sql;
-
-        if($type eq "CREDIT"){
-            $sql = "update accounts set acc_balance = acc_balance + ? where acc_id = ? and usr_id = ?";
-        }else {
-            $sql = "update accounts set acc_balance = acc_balance - ? where acc_id = ? and usr_id = ? and acc_balance >= ?";
-        }
-
-        my $sth = $dbh->prepare($sql);
-
-        if($type eq "CREDIT"){
-            $sth->execute($amount, $acc_id, $session->{usr_id});
-        }else {
-            $sth->execute($amount, $acc_id, $session->{usr_id}, $amount);
-        }
-
-        die "Invalid Account or Insufficient Balance" unless $sth->rows == 1;
-
-        my $txn_sql = "insert into transactions (acc_id, txn_type, txn_amount) values (?,?,?)";
-
-        my $txn_sth = $dbh->prepare($txn_sql);
-        $txn_sth->execute($acc_id, $type, $amount);
-
-        $dbh->commit();
-
-    };
-
-    if($@){
-        my $error = $@;
-        eval {$dbh->rollback();};
-        return (0, $error);
+    if (!$dbh->begin_work()) {
+        return (0, "Unable to start transaction.");
     }
 
-    return (1, "Transaction Succesfull");
+    my $sql;
 
+    if ($type eq "CREDIT") {
+
+        $sql = "update accounts set acc_balance = acc_balance + ? where acc_id = ? and usr_id = ?";
+
+    } else {
+
+        $sql = "update accounts set acc_balance = acc_balance - ? where acc_id = ? and usr_id = ? and acc_balance >= ?";
+    }
+
+    my $sth = $dbh->prepare($sql);
+
+    if (!$sth || !$sth->execute(
+        $amount,
+        $acc_id,
+        $session->{usr_id},
+        ($type eq "DEBIT" ? $amount : ())
+    )) {
+        $dbh->rollback();
+        return (0, "Unable to update account balance.");
+    }
+
+    if ($sth->rows != 1) {
+        $dbh->rollback();
+        return (0, "Invalid account or insufficient balance.");
+    }
+
+    my $txn_sql = "insert into transactions(acc_id, txn_type, txn_amount) values(?,?,?)";
+
+    my $txn_sth = $dbh->prepare($txn_sql);
+
+    if (!$txn_sth || !$txn_sth->execute(
+        $acc_id, $type, $amount
+    )) {
+        $dbh->rollback();
+        return (0, "Unable to record transaction.");
+    }
+
+    if (!$dbh->commit()) {
+        $dbh->rollback();
+        return (0, "Unable to complete transaction.");
+    }
+
+    return (1, "Transaction successful!");
 }
 
 # req user and acc id
